@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#090510">
+<title>Для моєї Кицюні ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:radial-gradient(circle at center,#35152c,#090510 75%);
+ color:white;
+ font-family:Arial,sans-serif;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ overflow-x:hidden;
+}
+.screen{
+ width:100%;
+ min-height:100vh;
+ padding:35px 22px;
+ display:none;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ animation:appear 1s ease;
+}
+.screen.active{display:flex}
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+h1{font-size:30px;color:#ffb5d5}
+p{line-height:1.8;color:#f5dce9}
+button{
+ background:linear-gradient(135deg,#ff6ca8,#bd347c);
+ border:0;
+ color:white;
+ padding:17px 28px;
+ border-radius:35px;
+ font-size:17px;
+ margin-top:25px;
+ box-shadow:0 0 25px #ff4c9970;
+}
+.envelope{font-size:90px;animation:pulse 2s infinite}
+@keyframes pulse{
+ 50%{transform:scale(1.12)}
+}
+.heart{
+ position:fixed;
+ bottom:-30px;
+ color:#ff6ca8;
+ animation:float 7s linear infinite;
+ pointer-events:none;
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+video{
+ width:100%;
+ max-width:600px;
+ border-radius:18px;
+ box-shadow:0 0 30px #ff4c9950;
+ background:#000;
+}
+.letter{
+ max-width:420px;
+ font-size:18px;
+ white-space:pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<section class="screen active" id="start">
+ <div class="envelope">💌</div>
+ <h1>Для моєї Кицюні ❤️</h1>
+ <p>Я приготував для тебе дещо особливе...</p>
+ <button onclick="show('letter')">Відкрити лист ❤️</button>
+</section>
+
+<section class="screen" id="letter">
+ <h1>Моє маленьке чудо ❤️</h1>
+ <div class="letter">
+Я хочу, щоб ти знала одну річ.
+
+Навіть коли нас розділяють кілометри,
+у моїх думках ти завжди поруч.
+
+Я мрію про момент, коли зможу
+просто обійняти тебе, поцілувати
+і більше нікуди не відпускати.
+
+Ти моя особлива людина.
+І це лише маленька частинка
+того, що я хочу пережити з тобою.
+
+Кохаю тебе, моя Кицюня ❤️
+ </div>
+ <button onclick="show('video')">Наша маленька історія 🎬</button>
+</section>
+
+<section class="screen" id="video">
+ <h1>Нарешті ми разом ❤️</h1>
+ <video id="loveVideo" controls playsinline preload="metadata">
+   <source src="our-video.mp4" type="video/mp4">
+   Твій браузер не підтримує відео.
+ </video>
+ <p>Я хочу, щоб це стало нашим справжнім життям ❤️</p>
+ <button onclick="show('final')">Ще одне для тебе 💗</button>
+</section>
+
+<section class="screen" id="final">
+ <div class="envelope">❤️</div>
+ <h1>Наша маленька вічність</h1>
+ <p>Я хочу прожити з тобою ще мільйон таких моментів.</p>
+ <p style="font-size:25px">Ти і я. Назавжди. ❤️</p>
+</section>
+
+<script>
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>{
+   s.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+
+ const video=document.getElementById('loveVideo');
+ if(id!=='video'){
+   video.pause();
+ }
+ if(id==='video'){
+   video.currentTime=0;
+   video.play().catch(()=>{});
+ }
+}
+
+function heart(){
+ const h=document.createElement('div');
+ h.className='heart';
+ h.textContent='❤';
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=(12+Math.random()*22)+'px';
+ h.style.animationDuration=(5+Math.random()*5)+'s';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),10000);
+}
+setInterval(heart,650);
+</script>
+
+</body>
+</html>
